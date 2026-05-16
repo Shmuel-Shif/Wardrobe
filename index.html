@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#8b5e83">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="ארון בגדים חכם לנשים — סדרי, צרי לוקים וקבלי השראות">
+  <title>ארון AI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="premium.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- מסך פתיחה -->
+    <section id="screen-splash" class="screen screen-splash active">
+      <div class="splash-content">
+        <div class="splash-logo">
+          <svg viewBox="0 0 80 80" class="logo-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8b5e83"/>
+                <stop offset="100%" stop-color="#5c3d57"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#logoGrad)" d="M40 8 L68 24 L68 56 L40 72 L12 56 L12 24 Z" opacity="0.15"/>
+            <path fill="url(#logoGrad)" d="M28 22 h24 v8 c0 12-6 18-12 22 c-6-4-12-10-12-22 v-8z"/>
+            <circle cx="40" cy="18" r="6" fill="url(#logoGrad)"/>
+          </svg>
+        </div>
+        <h1 class="splash-title">ארון AI</h1>
+        <p class="splash-subtitle">הארון החכם שלך</p>
+        <div class="splash-loader"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <!-- אונבורדינג -->
+    <section id="screen-onboarding" class="screen screen-onboarding">
+      <div class="onboarding-track" id="onboarding-track">
+        <article class="onboarding-slide active" data-slide="0">
+          <div class="onboarding-illustration ill-1">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="40" y="60" width="120" height="100" rx="12" fill="#d6c2d1"/><path d="M70 60 L100 30 L130 60" stroke="#8b5e83" stroke-width="3" fill="none"/></svg>
+          </div>
+          <h2>סדרי את הארון שלך</h2>
+          <p>כל הבגדים שלך במקום אחד, מסודרים ונגישים בכל רגע</p>
+        </article>
+        <article class="onboarding-slide" data-slide="1">
+          <div class="onboarding-illustration ill-2">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="80" r="40" fill="#d6c2d1"/><rect x="70" y="120" width="60" height="60" rx="8" fill="#8b5e83" opacity="0.6"/></svg>
+          </div>
+          <h2>צרי לוקים בקלות</h2>
+          <p>גררי בגדים על הסילואט וצרי לוקים מושלמים בשניות</p>
+        </article>
+        <article class="onboarding-slide" data-slide="2">
+          <div class="onboarding-illustration ill-3">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="30" y="40" width="60" height="80" rx="8" fill="#d6c2d1"/><rect x="70" y="60" width="60" height="80" rx="8" fill="#8b5e83" opacity="0.5"/><rect x="110" y="50" width="60" height="80" rx="8" fill="#5c3d57" opacity="0.4"/></svg>
+          </div>
+          <h2>קבלי השראות אופנה חכמות</h2>
+          <p>טרנדים, המלצות AI והשראות מותאמות אישית</p>
+        </article>
+      </div>
+      <div class="onboarding-dots" id="onboarding-dots">
+        <button class="dot active" aria-label="שקופית 1"></button>
+        <button class="dot" aria-label="שקופית 2"></button>
+        <button class="dot" aria-label="שקופית 3"></button>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="btn-onboarding-next">המשיכי</button>
+      <button type="button" class="btn-text" id="btn-onboarding-skip">דלגי</button>
+    </section>
+
+    <!-- התחברות -->
+    <section id="screen-auth" class="screen screen-auth">
+      <div class="auth-header">
+        <h1 id="auth-title">ברוכה הבאה</h1>
+        <p id="auth-subtitle">התחברי לחשבון שלך</p>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-mode="login">התחברות</button>
+        <button type="button" class="auth-tab" data-mode="register">הרשמה</button>
+      </div>
+      <form id="auth-form" class="auth-form" novalidate>
+        <div class="field-group hidden-field">
+          <input type="text" id="auth-name" class="field-input" placeholder=" " autocomplete="name">
+          <label for="auth-name" class="field-label">שם מלא</label>
+        </div>
+        <div class="field-group">
+          <input type="email" id="auth-email" class="field-input" placeholder=" " required autocomplete="email">
+          <label for="auth-email" class="field-label">אימייל</label>
+        </div>
+        <div class="field-group">
+          <input type="password" id="auth-password" class="field-input" placeholder=" " required autocomplete="current-password" minlength="6">
+          <label for="auth-password" class="field-label">סיסמה</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="btn-auth-submit">התחברי</button>
+      </form>
+      <p class="auth-hint">האפליקציה עובדת גם ללא חיבור לענן — הנתונים נשמרים במכשיר</p>
+    </section>
+
+    <!-- אפליקציה ראשית -->
+    <section id="screen-main" class="screen screen-main">
+      <header class="top-bar" id="top-bar">
+        <button type="button" class="top-bar-back" id="btn-back" aria-label="חזרה">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+        <h2 class="top-bar-title" id="top-bar-title">בית</h2>
+        <div class="top-bar-actions">
+          <button type="button" class="icon-btn" id="btn-settings-nav" aria-label="הגדרות">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-install-pwa" hidden aria-label="הוסיפי למסך הבית">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <!-- בית -->
+        <div id="page-home" class="page active">
+          <div class="pull-refresh" id="pull-refresh"><div class="pull-spinner" id="pull-spinner"></div><span>משכי לרענון...</span></div>
+          <section class="hero-greeting">
+            <p class="greeting-time" id="greeting-time">בוקר טוב</p>
+            <h1 class="greeting-name" id="greeting-name">מה נלבש היום?</h1>
+          </section>
+          <section class="home-widgets">
+            <article class="widget widget-weather glass widget-float">
+              <div class="weather-icon" id="home-weather-icon">☀️</div>
+              <div>
+                <p class="widget-label">מזג אוויר היום</p>
+                <span class="weather-temp" id="home-weather-temp">24°</span>
+                <p class="weather-desc" id="home-weather-desc">יום נעים</p>
+              </div>
+            </article>
+            <div class="widget-row">
+              <article class="widget widget-outfit glass depth-card">
+                <p class="widget-label">הלוק של היום</p>
+                <h3 id="outfit-day-title">טוען...</h3>
+                <p id="outfit-day-desc">מכינה המלצה</p>
+                <div class="widget-outfit-preview" id="outfit-day-preview"></div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-outfit-today" style="margin-top:10px">לבניית הלוק</button>
+              </article>
+              <article class="widget glass depth-card">
+                <p class="widget-label">הועלו לאחרונה</p>
+                <div class="widget-recent-scroll" id="recent-uploads"></div>
+              </article>
+            </div>
+          </section>
+          <section class="card glass ai-card" id="ai-recommendation-card">
+            <div class="card-badge">המלצת AI</div>
+            <h3 id="ai-rec-title">לוק עסקי אלגנטי</h3>
+            <p id="ai-rec-desc">חולצת משי לבנה + חצאית ג'ינס כהה + עקבי עור בז'</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-apply-ai-look">לבניית הלוק</button>
+          </section>
+          <section class="section-block">
+            <div class="section-header">
+              <h3>לוקים אחרונים</h3>
+              <button type="button" class="link-btn" data-nav="look">הכל</button>
+            </div>
+            <div class="looks-scroll" id="recent-looks"></div>
+          </section>
+          <section class="section-block">
+            <h3>פעולות מהירות</h3>
+            <div class="quick-actions">
+              <button type="button" class="quick-action" data-action="add-clothing">
+                <span class="qa-icon">👗</span>
+                <span>הוספת בגד</span>
+              </button>
+              <button type="button" class="quick-action" data-action="create-look">
+                <span class="qa-icon">✨</span>
+                <span>לוק חדש</span>
+              </button>
+              <button type="button" class="quick-action" data-action="inspiration">
+                <span class="qa-icon">💡</span>
+                <span>השראה</span>
+              </button>
+              <button type="button" class="quick-action" data-action="wardrobe">
+                <span class="qa-icon">🗂️</span>
+                <span>הארון</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- הארון -->
+        <div id="page-wardrobe" class="page">
+          <div class="wardrobe-toolbar">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="search" id="wardrobe-search" placeholder="חיפוש בארון..." autocomplete="off">
+            </div>
+            <div class="filter-row">
+              <select id="wardrobe-sort" aria-label="מיון">
+                <option value="שם">מיון: שם</option>
+                <option value="צבע">מיון: צבע</option>
+                <option value="עונה">מיון: עונה</option>
+                <option value="אחרון">מיון: אחרון</option>
+              </select>
+              <select id="wardrobe-season-filter" aria-label="עונה">
+                <option value="הכל">כל העונות</option>
+                <option value="אביב">אביב</option>
+                <option value="קיץ">קיץ</option>
+                <option value="סתיו">סתיו</option>
+                <option value="חורף">חורף</option>
+              </select>
+              <select id="wardrobe-color-filter" aria-label="צבע">
+                <option value="הכל">כל הצבעים</option>
+                <option value="שחור">שחור</option>
+                <option value="לבן">לבן</option>
+                <option value="בז'">בז'</option>
+                <option value="ורוד">ורוד</option>
+                <option value="בורדו">בורדו</option>
+              </select>
+            </div>
+          </div>
+          <div class="category-tabs" id="category-tabs"></div>
+          <div class="wardrobe-grid" id="wardrobe-grid"></div>
+          <div class="empty-state" id="wardrobe-empty" hidden>
+            <span class="empty-icon">👗</span>
+            <h3>הארון ריק</h3>
+            <p>הוסיפי את הבגד הראשון שלך</p>
+          </div>
+        </div>
+
+        <!-- יצירת לוק -->
+        <div id="page-look" class="page page-look">
+          <article class="look-score-panel glass" id="look-score-panel">
+            <div style="display:flex;gap:16px;align-items:center">
+              <div class="score-ring" id="score-ring" style="--score:0"><span id="score-value">0</span></div>
+              <div><p class="widget-label">ציון אופנה</p><p style="font-size:0.8rem;color:var(--text-muted)">צבעים: <strong id="score-colors">0</strong> · הרמוניה: <strong id="score-harmony">0</strong></p></div>
+            </div>
+            <ul class="score-tips" id="score-tips"></ul>
+          </article>
+          <div class="look-builder" id="look-builder">
+            <div class="silhouette-zone" id="silhouette-zone">
+              <svg class="female-silhouette" viewBox="0 0 200 400" aria-hidden="true">
+                <ellipse cx="100" cy="35" rx="28" ry="32" fill="#d6c2d1" opacity="0.4"/>
+                <path d="M55 65 Q100 55 145 65 L155 120 Q100 110 45 120 Z" fill="#d6c2d1" opacity="0.35"/>
+                <path d="M70 120 L60 380 Q100 390 140 380 L130 120 Z" fill="#d6c2d1" opacity="0.3"/>
+                <path d="M45 120 L25 200 L40 210 L55 130 Z" fill="#d6c2d1" opacity="0.25"/>
+                <path d="M155 120 L175 200 L160 210 L145 130 Z" fill="#d6c2d1" opacity="0.25"/>
+              </svg>
+              <div class="drop-zones" id="drop-zones">
+                <div class="drop-zone" data-zone="top" aria-label="עליון"></div>
+                <div class="drop-zone" data-zone="bottom" aria-label="תחתון"></div>
+                <div class="drop-zone" data-zone="shoes" aria-label="נעליים"></div>
+                <div class="drop-zone" data-zone="accessory" aria-label="אקססוריז"></div>
+              </div>
+              <div class="placed-items" id="placed-items"></div>
+            </div>
+            <div class="clothing-palette" id="clothing-palette"></div>
+          </div>
+          <button type="button" class="fab" id="fab-save-look" hidden aria-label="שמירת לוק">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M17 3H5a2 2 0 00-2 2v14l4-4h10a2 2 0 002-2V5a2 2 0 00-2-2zm2 0v10l4 4V5a2 2 0 00-2-2z"/></svg>
+          </button>
+        </div>
+
+        <!-- השראות -->
+        <div id="page-inspiration" class="page">
+          <div class="inspo-tabs" id="inspo-category-tabs"></div>
+          <div class="inspiration-masonry" id="inspiration-masonry"></div>
+          <div class="inspo-sentinel" id="inspo-sentinel"><div class="skeleton"></div></div>
+        </div>
+
+        <!-- פרופיל -->
+        <div id="page-profile" class="page">
+          <div class="profile-header glass">
+            <div class="profile-avatar" id="profile-avatar">ש</div>
+            <h2 id="profile-name">משתמשת</h2>
+            <p class="profile-email" id="profile-email">demo@example.com</p>
+          </div>
+          <div class="profile-stats">
+            <div class="stat-card glass">
+              <span class="stat-num" id="stat-clothes">0</span>
+              <span class="stat-label">בגדים</span>
+            </div>
+            <div class="stat-card glass">
+              <span class="stat-num" id="stat-looks">0</span>
+              <span class="stat-label">לוקים</span>
+            </div>
+          </div>
+          <article class="premium-card"><h3>ארון AI פרימיום</h3><p>סטייליסט אישי, גיבוי ועוד</p></article>
+          <article class="streak-bar glass"><p class="widget-label">רצף יומי 🔥 <strong id="stat-streak">1</strong> ימים</p>
+            <div class="streak-days"><div class="streak-day active"></div><div class="streak-day active"></div><div class="streak-day active"></div><div class="streak-day"></div><div class="streak-day"></div><div class="streak-day"></div><div class="streak-day"></div></div></article>
+          <h3 style="margin-bottom:12px;color:var(--accent)">הישגים</h3>
+          <div class="achievements-grid" id="achievements-grid"></div>
+          <div class="usage-stats"><div class="usage-stat glass"><strong id="stat-uploads">0</strong><span>בגדים</span></div><div class="usage-stat glass"><strong id="stat-sessions">0</strong><span>ביקורים</span></div></div>
+          <button type="button" class="menu-item" id="btn-settings">הגדרות</button>
+          <div class="profile-menu">
+            <button type="button" class="menu-item" id="btn-clear-data">איפוס נתונים מקומיים</button>
+            <button type="button" class="menu-item menu-danger" id="btn-logout">התנתקות</button>
+          </div>
+        </div>
+        <div id="page-stylist" class="page page-sub">
+          <p style="color:var(--text-muted);margin-bottom:16px">בחרי אירוע והמערכת תבנה לוק מהארון שלך</p>
+          <div class="stylist-chips" id="stylist-chips"></div>
+          <button type="button" class="btn btn-primary btn-full" id="btn-build-stylist">בניית לוק חכם</button>
+          <article class="stylist-result glass" id="stylist-result" hidden>
+            <h3 id="stylist-result-title"></h3><p id="stylist-result-desc"></p>
+            <div class="stylist-items" id="stylist-thumbs"></div>
+            <button type="button" class="btn btn-secondary btn-full" id="btn-apply-stylist-look">החילי בבונה הלוקים</button>
+          </article>
+        </div>
+        <div id="page-settings" class="page page-sub">
+          <div class="settings-group"><h4>תצוגה</h4>
+            <div class="setting-row"><span>מצב כהה</span><button type="button" class="toggle" id="toggle-dark"></button></div>
+            <div class="setting-row"><span>גודל טקסט</span><select id="setting-text-size" class="field-input field-select" style="width:auto;padding:8px"><option value="רגיל">רגיל</option><option value="גדול">גדול</option><option value="ענק">ענק</option></select></div>
+          </div>
+          <div class="settings-group"><h4>התראות</h4><div class="setting-row"><span>התראות יומיות</span><button type="button" class="toggle on" id="toggle-notifications"></button></div></div>
+          <div class="settings-group"><h4>נתונים</h4>
+            <button type="button" class="menu-item" id="btn-backup-data">גיבוי נתונים</button>
+            <button type="button" class="menu-item" id="btn-export-looks">יצוא לוקים</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- ניווט תחתון -->
+      <nav class="bottom-nav" id="bottom-nav">
+        <button type="button" class="nav-item active" data-page="home" aria-label="בית">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span>בית</span>
+        </button>
+        <button type="button" class="nav-item" data-page="wardrobe" aria-label="הארון שלי">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 00-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/></svg>
+          <span>הארון</span>
+        </button>
+        <button type="button" class="nav-item nav-center" data-page="look" aria-label="יצירת לוק">
+          <span class="nav-center-btn"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></span>
+          <span>לוק</span>
+        </button>
+        <button type="button" class="nav-item" data-page="inspiration" aria-label="השראות">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span>השראות</span>
+        </button>
+        <button type="button" class="nav-item" data-page="profile" aria-label="פרופיל">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <span>פרופיל</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- FAB הוספת בגד -->
+    <button type="button" class="fab fab-wardrobe" id="fab-add-clothing" hidden aria-label="הוספת בגד">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+    </button>
+
+    <!-- טוסט -->
+    <div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
+
+    <!-- מודל שמירת לוק -->
+    <div class="modal-overlay" id="modal-save-look" hidden>
+      <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <h3>שמירת לוק</h3>
+        <div class="field-group">
+          <input type="text" id="look-name-input" class="field-input" placeholder=" " maxlength="40">
+          <label for="look-name-input" class="field-label">שם הלוק</label>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-look">ביטול</button>
+          <button type="button" class="btn btn-primary" id="btn-confirm-look">שמירה</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- מודל הוספת בגד -->
+    <div class="modal-overlay" id="modal-add-clothing" hidden>
+      <div class="bottom-sheet sheet-tall">
+        <div class="sheet-handle"></div>
+        <h3>הוספת בגד</h3>
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="clothing-file" accept="image/*" capture="environment" hidden>
+          <button type="button" class="upload-btn" id="btn-camera">
+            <span>📷</span>
+            <span>צילום / העלאה</span>
+          </button>
+          <span class="bg-removed-badge" id="bg-removed-badge" hidden>מסיר רקע...</span>
+          <img id="preview-image" class="preview-image" alt="" hidden>
+          <div class="ai-scanning" id="ai-scanning" hidden>
+            <div class="skeleton skeleton-img"></div>
+            <p>מזהה בגד...</p>
+          </div>
+        </div>
+        <form id="clothing-form">
+          <div class="field-group">
+            <input type="text" id="cloth-name" class="field-input" placeholder=" " required>
+            <label for="cloth-name" class="field-label">שם הבגד</label>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <input type="text" id="cloth-color" class="field-input" placeholder=" ">
+              <label for="cloth-color" class="field-label">צבע</label>
+            </div>
+            <div class="field-group">
+              <select id="cloth-category" class="field-input field-select">
+                <option value="חולצות">חולצות</option>
+                <option value="חצאיות">חצאיות</option>
+                <option value="שמלות">שמלות</option>
+                <option value="נעליים">נעליים</option>
+                <option value="תיקים">תיקים</option>
+                <option value="אקססוריז">אקססוריז</option>
+              </select>
+              <label for="cloth-category" class="field-label">קטגוריה</label>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <select id="cloth-season" class="field-input field-select">
+                <option value="אביב">אביב</option>
+                <option value="קיץ">קיץ</option>
+                <option value="סתיו">סתיו</option>
+                <option value="חורף">חורף</option>
+                <option value="כל העונות">כל העונות</option>
+              </select>
+              <label for="cloth-season" class="field-label">עונה</label>
+            </div>
+            <div class="field-group">
+              <select id="cloth-event" class="field-input field-select">
+                <option value="יומיומי">יומיומי</option>
+                <option value="עבודה">עבודה</option>
+                <option value="ערב">ערב</option>
+                <option value="ספורט">ספורט</option>
+                <option value="אירוע">אירוע</option>
+              </select>
+              <label for="cloth-event" class="field-label">סוג אירוע</label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">שמירה בארון</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- התקנת PWA -->
+    <div class="modal-overlay" id="modal-install" hidden>
+      <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <h3>הוסיפי למסך הבית</h3>
+        <p class="install-text">התקיני את ארון AI כאפליקציה לגישה מהירה וחוויה מלאה, גם ללא אינטרנט.</p>
+        <button type="button" class="btn btn-primary btn-full" id="btn-install-confirm">התקנה</button>
+        <button type="button" class="btn btn-ghost btn-full" id="btn-install-dismiss">אולי אחר כך</button>
+      </div>
+    </div>
+
+    <!-- אנימציית שמירת לוק -->
+    <div class="save-celebration" id="save-celebration" hidden>
+      <div class="celebration-ring"></div>
+      <span>✓</span>
+    </div>
+
+  </div>
+
+  <script src="gestures.js"></script>
+  <script src="sheets.js"></script>
+  <script src="stylist.js"></script>
+  <script src="firebase.js"></script>
+  <script src="ai.js"></script>
+  <script src="dragdrop.js"></script>
+  <script src="premium.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

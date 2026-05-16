@@ -1,0 +1,29 @@
+{
+  "name": "ארון AI — ארון בגדים חכם",
+  "short_name": "ארון AI",
+  "description": "ארון בגדים חכם לנשים — סדרי, צרי לוקים וקבלי השראות",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f4f2",
+  "theme_color": "#8b5e83",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "he",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["lifestyle", "fashion"],
+  "screenshots": []
+}
